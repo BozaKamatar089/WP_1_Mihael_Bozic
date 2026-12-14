@@ -2,8 +2,10 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kursevi IPI</title>
 		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="stylesheet" href="css/hamburger.css">
         <link rel="icon" href="favicon.ico" />
     </head>
     <body>
@@ -11,14 +13,20 @@
 			<a href="index.html">
 				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
 			</a>
-			<nav>
-				<ul>
-					<li><a href="index.html">O kursevima</a></li>
-					<li><a href="popis.html">Popis kurseva</a></li>
-					<li><a href="raspored.html">Raspored kurseva</a></li>
-					<li><a href="StudentFunZone.html">Student Fun Zone</a></li>
-					<li><a href="kontakt.html">Kontakt</a></li>
-				</ul>
+			<nav aria-label="Glavna navigacija">
+			  <div id="menuToggle">
+			    <input type="checkbox" id="menuCheckbox" aria-label="Glavni meni" aria-controls="menu">
+			    <span aria-hidden="true"></span>
+			    <span aria-hidden="true"></span>
+			    <span aria-hidden="true"></span>
+			    <ul id="menu">
+			      <li><a href="index.html">O nastavi</a></li>
+			      <li><a href="popis.html">Popis kurseva</a></li>
+			      <li><a href="raspored.html">Raspored kurseva</a></li>
+			      <li><a href="StudentFunZone.html">Student Fun Zone</a></li>
+			      <li><a href="kontakt.html">Kontakt</a></li>
+			    </ul>
+			  </div>
 			</nav>
 		</header>
         <article>

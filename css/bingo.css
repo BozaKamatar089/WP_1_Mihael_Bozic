@@ -35,4 +35,16 @@ button {background-color: black;}
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 			align-items: center;
-        } 
+        }
+
+@media (max-width: 40rem) {
+    #contentToConvert table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #contentToConvert td {
+        padding: 6px;
+        overflow-wrap: break-word;
+    }
+}
