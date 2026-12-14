@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Akvarijum</title>
+        <link rel="stylesheet" href="css/izgled.css">
+        <link rel="stylesheet" href="css/hamburger.css">
+        <link rel="stylesheet" href="css/dropdown.css">
+        <link rel="stylesheet" href="css/akvarijum.css">
+        <link rel="icon" href="favicon.ico">
+        <script src="js/akvarijum.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <a href="index.html">
+                <img src="slike/logo-ipi.png" alt="Kursevi IPI">
+            </a>
+            <nav aria-label="Glavna navigacija">
+                <div id="menuToggle">
+                    <input type="checkbox" id="menuCheckbox" aria-label="Glavni meni" aria-controls="menu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <ul id="menu">
+                        <li><a href="index.html">O nastavi</a></li>
+                        <li><a href="popis.html">Popis kurseva</a></li>
+                        <li><a href="raspored.html">Raspored kurseva</a></li>
+                        <li><a href="StudentFunZone.html">Student Fun Zone</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <article>
+            <h1>Akvarijum</h1>
+            <div class="akvarijum-alati">
+                <div class="akvarijum-odabir">
+                    <label for="odabirRibe">Vrsta ribe</label>
+                    <div class="select">
+                        <select id="odabirRibe">
+                            <option value="riba1">Žuto-crna riba</option>
+                            <option value="riba2">Riba klaun</option>
+                            <option value="riba3">Plavo-žuta riba</option>
+                            <option value="riba4">Plava riba</option>
+                            <option value="riba5">Riba napuhača</option>
+                        </select>
+                    </div>
+                    <button type="button" id="dodajRibu">Dodaj ribu</button>
+                </div>
+                <div class="akvarijum-odabir">
+                    <label for="odabirDekoracije">Dekoracija</label>
+                    <div class="select">
+                        <select id="odabirDekoracije">
+                            <option value="dekoracija1">Morska zvijezda</option>
+                            <option value="dekoracija2">Dvorac</option>
+                            <option value="dekoracija3">Koralj</option>
+                        </select>
+                    </div>
+                    <button type="button" id="dodajDekoraciju">Dodaj dekoraciju</button>
+                </div>
+                <button type="button" id="clearBtn">Očisti akvarijum</button>
+            </div>
+            <div class="akvarijum">
+                <div class="wrapper" aria-hidden="true">
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                    <div><span class="dot"></span></div>
+                </div>
+                <div class="pijesak" aria-hidden="true"></div>
+                <!-- Brisanje sadržaja ploče ostavlja vodu, mjehuriće i pijesak. -->
+                <div id="board" role="region" aria-label="Radna površina akvarijuma"></div>
+            </div>
+        </article>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    </body>
+</html>

@@ -1,0 +1,283 @@
+.akvarijum-alati {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.akvarijum-odabir {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.akvarijum-odabir label {
+  width: 100%;
+  font-weight: bold;
+}
+
+.akvarijum-odabir .select {
+  flex: 1 1 120px;
+  width: auto;
+  min-width: 0;
+}
+
+.akvarijum-odabir .select select {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 11px 32px 11px 10px;
+  font: inherit;
+}
+
+.akvarijum-odabir .select::after {
+  top: 10px;
+  right: 10px;
+}
+
+.akvarijum-odabir select:focus-visible {
+  outline: 2px solid #174E93;
+  outline-offset: -3px;
+}
+
+.akvarijum-alati button {
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.akvarijum-alati #clearBtn {
+  background: #174E93;
+}
+
+.akvarijum {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(360px, 62vh, 600px);
+  border-radius: 12px;
+}
+
+.akvarijum .wrapper,
+.akvarijum .pijesak {
+  position: absolute;
+  pointer-events: none;
+}
+
+.akvarijum .pijesak {
+  inset: auto 0 0;
+  height: 15%;
+  z-index: 1;
+  border-radius: 45% 35% 0 0 / 20% 16% 0 0;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(93, 54, 32, 0.38) 0.45px, transparent 0.95px) 1px 4px / 7px 9px,
+    radial-gradient(circle at 70% 65%, rgba(255, 246, 209, 0.64) 0.6px, transparent 1.2px) 5px 1px / 11px 13px,
+    radial-gradient(ellipse at 45% 52%, rgba(113, 68, 35, 0.29) 1.1px, transparent 1.65px) 7px 3px / 17px 19px,
+    radial-gradient(ellipse at 24% 0%, rgba(255, 238, 187, 0.55), transparent 65%),
+    linear-gradient(180deg, #e6ca92, #c6a16c 55%, #9e744a);
+  box-shadow: inset 0 2px 5px rgba(255, 240, 202, 0.4);
+}
+
+.akvarijum #board {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.akvarijum-stavka {
+  position: absolute;
+  width: clamp(62px, 10vw, 120px);
+  padding-top: 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.akvarijum-stavka.riba2 {
+  width: clamp(32px, 5vw, 64px);
+  image-rendering: pixelated;
+}
+
+.akvarijum-stavka.dekoracija {
+  width: clamp(68px, 13vw, 148px);
+}
+
+.akvarijum-stavka.dekoracija1 {
+  width: clamp(52px, 8vw, 86px);
+}
+
+header:has(#menuToggle) + article .akvarijum-stavka img {
+  display: block;
+  float: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0;
+}
+
+.akvarijum-stavka.dragging {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.akvarijum-stavka .delete-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: #25374D;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.akvarijum-stavka:hover .delete-btn,
+.akvarijum-stavka:focus-within .delete-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .akvarijum-stavka {
+    padding-top: 28px;
+  }
+
+  .akvarijum-stavka .delete-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Dostavljeni primjer animacije mjehurića podudara se s primjerom Diyorbeka Olimova.
+   https://codepen.io/diyorbek0309/pen/mdwbEve */
+.akvarijum .wrapper {
+  inset: 0;
+  background: linear-gradient(180deg, #04fafd, 5%, #119dff, 50%, #030423);
+  z-index: 0;
+}
+
+.akvarijum .wrapper > div {
+  box-sizing: content-box;
+  height: clamp(36px, 5vw, 60px);
+  width: clamp(36px, 5vw, 60px);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50px;
+  position: absolute;
+}
+
+.akvarijum .wrapper .dot {
+  height: clamp(6px, 1vw, 10px);
+  width: clamp(6px, 1vw, 10px);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.5);
+  position: absolute;
+  top: 20%;
+  right: 20%;
+}
+.akvarijum .wrapper > div:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation: animate 8s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation: animate 10s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(3) {
+  top: 40%;
+  left: 40%;
+  animation: animate 3s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(4) {
+  top: 66%;
+  left: 30%;
+  animation: animate 7s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(5) {
+  top: 90%;
+  left: 10%;
+  animation: animate 9s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(6) {
+  top: 30%;
+  left: 60%;
+  animation: animate 5s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(7) {
+  top: 70%;
+  left: 20%;
+  animation: animate 8s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(8) {
+  top: 75%;
+  left: 60%;
+  animation: animate 10s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(9) {
+  top: 50%;
+  left: 50%;
+  animation: animate 6s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(10) {
+  top: 45%;
+  left: 20%;
+  animation: animate 10s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(11) {
+  top: 10%;
+  left: 90%;
+  animation: animate 9s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(12) {
+  top: 20%;
+  left: 70%;
+  animation: animate 7s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(13) {
+  top: 20%;
+  left: 20%;
+  animation: animate 8s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(14) {
+  top: 60%;
+  left: 5%;
+  animation: animate 6s linear infinite;
+}
+.akvarijum .wrapper > div:nth-child(15) {
+  top: 90%;
+  left: 80%;
+  animation: animate 9s linear infinite;
+}
+@keyframes animate {
+  0% {
+    transform: scale(0) translateY(0) rotate(70deg);
+  }
+  100% {
+    transform: scale(1.3) translateY(-100px) rotate(360deg);
+  }
+}
+
+@media (max-width: 40rem) {
+  article:has(> .akvarijum) {
+    width: calc(100% - 24px);
+  }
+
+  .akvarijum-odabir {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .akvarijum-odabir button {
+    width: 100%;
+  }
+}
