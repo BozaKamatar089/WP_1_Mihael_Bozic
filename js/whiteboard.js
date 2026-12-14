@@ -84,3 +84,61 @@ saveBtn.addEventListener("click", () => {
   link.download = "moj_crtez.png";
   link.click();
 });
+
+// PDF izvoz prema primjeru s Bingo stranice.
+document.getElementById("savePdfBtn").addEventListener("click", () => {
+  html2canvas(canvas, { scale: 2 }).then(snimak => {
+    return html2pdf().set({
+      margin: 8,
+      filename: "Whiteboard.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: snimak.width >= snimak.height ? "landscape" : "portrait"
+      }
+    }).from(snimak, "canvas").save();
+  }).catch(() => {
+    alert("Snimanje PDF-a nije uspjelo.");
+  });
+});
+
+// Otvaranje i zatvaranje prozora prema primjeru Kanban modala.
+const mailModal = document.getElementById("mailModal");
+const mailForm = document.getElementById("mailForm");
+const mailAddress = document.getElementById("mailAddress");
+const openMailBtn = document.getElementById("openMailBtn");
+const sadrzajStranice = document.querySelectorAll("body > header, body > main, body > article, body > footer");
+
+openMailBtn.addEventListener("click", () => {
+  mailForm.reset();
+  mailModal.style.display = "block";
+  sadrzajStranice.forEach(el => { el.inert = true; });
+  mailAddress.focus();
+});
+
+function zatvoriMailModal() {
+  mailModal.style.display = "none";
+  sadrzajStranice.forEach(el => { el.inert = false; });
+  openMailBtn.focus();
+}
+
+document.getElementById("cancelMailBtn").addEventListener("click", zatvoriMailModal);
+
+mailModal.addEventListener("click", e => {
+  if (e.target === mailModal) zatvoriMailModal();
+});
+
+mailModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") zatvoriMailModal();
+});
+
+mailForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const [korisnik, domena] = mailAddress.value.trim().split("@");
+  const adresa = encodeURIComponent(korisnik) + "@" + domena;
+  const link = document.createElement("a");
+  link.href = "mailto:" + adresa + "?subject=" + encodeURIComponent(document.title);
+  link.click();
+  zatvoriMailModal();
+});

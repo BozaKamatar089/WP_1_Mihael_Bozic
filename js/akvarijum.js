@@ -99,3 +99,107 @@ clearBtn.addEventListener("click", () => {
     board.innerHTML = "";
   }
 });
+
+const akvarijum = document.querySelector(".akvarijum");
+const voda = akvarijum.querySelector(".wrapper");
+const bojaVode = document.getElementById("bojaVode");
+
+bojaVode.addEventListener("input", () => {
+  voda.style.setProperty("--boja-vode", bojaVode.value);
+});
+
+function snimiAkvarijum() {
+  const animiraniSelektor = ".wrapper > div, .riba img";
+  const transformacije = Array.from(akvarijum.querySelectorAll(animiraniSelektor), el => getComputedStyle(el).transform);
+  const boja = bojaVode.value;
+
+  return html2canvas(akvarijum, {
+    scale: 2,
+    ignoreElements: el => el.classList.contains("delete-btn"),
+    onclone: kopija => {
+      const pozadina = kopija.querySelector(".akvarijum .wrapper");
+      pozadina.style.background = "linear-gradient(180deg, #04fafd, " + boja + " 45%, #030423)";
+      const pijesak = kopija.querySelector(".akvarijum .pijesak");
+      pijesak.style.background = "linear-gradient(180deg, #e6ca92, #c6a16c 55%, #9e744a)";
+      pijesak.style.boxShadow = "none";
+
+      kopija.querySelector(".akvarijum").querySelectorAll(animiraniSelektor).forEach((el, index) => {
+        el.style.animation = "none";
+        el.style.transform = transformacije[index];
+      });
+    }
+  });
+}
+
+// PNG izvoz prema primjeru Kanban ploče.
+document.getElementById("savePngBtn").addEventListener("click", () => {
+  snimiAkvarijum().then(snimak => {
+    const link = document.createElement("a");
+    link.download = "Akvarijum.png";
+    link.href = snimak.toDataURL("image/png");
+    link.click();
+  }).catch(() => {
+    alert("Snimanje PNG-a nije uspjelo.");
+  });
+});
+
+// PDF izvoz prema primjeru s Bingo stranice.
+document.getElementById("savePdfBtn").addEventListener("click", () => {
+  snimiAkvarijum().then(snimak => {
+    const polozenaStranica = snimak.width >= snimak.height;
+    const sirinaPapira = polozenaStranica ? 297 : 210;
+    const visinaPapira = polozenaStranica ? 210 : 297;
+    // Na uskom ekranu ostavi više prostora sa strana da cijela slika stane na A4.
+    const sirinaSlike = Math.min(sirinaPapira - 16, (visinaPapira - 17) * snimak.width / snimak.height);
+    const bocnaMargina = (sirinaPapira - sirinaSlike) / 2;
+
+    return html2pdf().set({
+      margin: [8, bocnaMargina],
+      filename: "Akvarijum.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      jsPDF: { unit: "mm", format: "a4", orientation: polozenaStranica ? "landscape" : "portrait" }
+    }).from(snimak, "canvas").save();
+  }).catch(() => {
+    alert("Snimanje PDF-a nije uspjelo.");
+  });
+});
+
+// Otvaranje i zatvaranje prozora prema primjeru Kanban modala.
+const mailModal = document.getElementById("mailModal");
+const mailForm = document.getElementById("mailForm");
+const mailAddress = document.getElementById("mailAddress");
+const openMailBtn = document.getElementById("openMailBtn");
+const sadrzajStranice = document.querySelectorAll("body > header, body > main, body > article, body > footer");
+
+openMailBtn.addEventListener("click", () => {
+  mailForm.reset();
+  mailModal.style.display = "block";
+  sadrzajStranice.forEach(el => { el.inert = true; });
+  mailAddress.focus();
+});
+
+function zatvoriMailModal() {
+  mailModal.style.display = "none";
+  sadrzajStranice.forEach(el => { el.inert = false; });
+  openMailBtn.focus();
+}
+
+document.getElementById("cancelMailBtn").addEventListener("click", zatvoriMailModal);
+
+mailModal.addEventListener("click", e => {
+  if (e.target === mailModal) zatvoriMailModal();
+});
+
+mailModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") zatvoriMailModal();
+});
+
+mailForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const [korisnik, domena] = mailAddress.value.trim().split("@");
+  const adresa = encodeURIComponent(korisnik) + "@" + domena;
+  const link = document.createElement("a");
+  link.href = "mailto:" + adresa + "?subject=" + encodeURIComponent(document.title);
+  link.click();
+  zatvoriMailModal();
+});

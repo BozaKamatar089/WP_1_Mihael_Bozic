@@ -9,6 +9,8 @@
         <link rel="stylesheet" href="css/dropdown.css">
         <link rel="stylesheet" href="css/akvarijum.css">
         <link rel="icon" href="favicon.ico">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
         <script src="js/akvarijum.js" defer></script>
     </head>
     <body>
@@ -61,6 +63,13 @@
                 </div>
                 <button type="button" id="clearBtn">Očisti akvarijum</button>
             </div>
+            <div class="akvarijum-izvoz">
+                <label for="bojaVode">Boja vode</label>
+                <input type="color" id="bojaVode" value="#119dff">
+                <button type="button" id="savePngBtn">Snimi kao PNG</button>
+                <button type="button" id="savePdfBtn">Snimi kao PDF</button>
+                <button type="button" id="openMailBtn">Pošalji mailom</button>
+            </div>
             <div class="akvarijum">
                 <div class="wrapper" aria-hidden="true">
                     <div><span class="dot"></span></div>
@@ -84,6 +93,17 @@
                 <div id="board" role="region" aria-label="Radna površina akvarijuma"></div>
             </div>
         </article>
+        <div id="mailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+            <form id="mailForm" class="modal-content">
+                <h3 id="mailTitle">Pošalji mailom</h3>
+                <label for="mailAddress">E-mail adresa primaoca</label>
+                <input type="email" id="mailAddress" autocomplete="email" required>
+                <div class="modal-buttons">
+                    <button type="submit">Pošalji</button>
+                    <button type="button" id="cancelMailBtn">Poništi</button>
+                </div>
+            </form>
+        </div>
         <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
     </body>
 </html>

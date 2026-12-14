@@ -53,6 +53,34 @@
   background: #174E93;
 }
 
+.akvarijum-izvoz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.akvarijum-izvoz label {
+  width: auto;
+  font-weight: bold;
+}
+
+.akvarijum-izvoz input[type="color"] {
+  width: 38px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.akvarijum-izvoz button {
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
 .akvarijum {
   position: relative;
   isolation: isolate;
@@ -96,6 +124,14 @@
   user-select: none;
 }
 
+.akvarijum-stavka.riba {
+  --pomak-plivanja: clamp(20px, 7.5vw, 72px);
+  --visina-plivanja: 7px;
+  box-sizing: content-box;
+  padding-inline: var(--pomak-plivanja);
+  padding-bottom: var(--visina-plivanja);
+}
+
 .akvarijum-stavka.riba2 {
   width: clamp(32px, 5vw, 64px);
   image-rendering: pixelated;
@@ -117,6 +153,62 @@ header:has(#menuToggle) + article .akvarijum-stavka img {
   aspect-ratio: 1;
   object-fit: contain;
   margin: 0;
+}
+
+.akvarijum-stavka.riba img {
+  animation: plivanje 9s linear -1s infinite;
+}
+
+.akvarijum-stavka.riba2 img {
+  animation-duration: 11s;
+  animation-delay: -2s;
+}
+
+.akvarijum-stavka.riba3 img {
+  animation-duration: 10s;
+  animation-delay: -1.5s;
+}
+
+.akvarijum-stavka.riba4 img {
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+.akvarijum-stavka.riba5 img {
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+.akvarijum-stavka.riba.dragging img {
+  animation-play-state: paused;
+}
+
+@keyframes plivanje {
+  0%, 100% {
+    transform: translate3d(var(--pomak-plivanja), 0, 0) scaleX(1);
+  }
+  23% {
+    transform: translate3d(0, calc(-1 * var(--visina-plivanja)), 0) scaleX(1);
+  }
+  46% {
+    transform: translate3d(calc(-1 * var(--pomak-plivanja)), 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(calc(-1 * var(--pomak-plivanja)), 0, 0) scaleX(-1);
+  }
+  73% {
+    transform: translate3d(0, var(--visina-plivanja), 0) scaleX(-1);
+  }
+  96% {
+    transform: translate3d(var(--pomak-plivanja), 0, 0) scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akvarijum-stavka.riba {
+    --pomak-plivanja: clamp(12px, 3.25vw, 24px);
+    --visina-plivanja: 3px;
+  }
 }
 
 .akvarijum-stavka.dragging {
@@ -162,7 +254,7 @@ header:has(#menuToggle) + article .akvarijum-stavka img {
    https://codepen.io/diyorbek0309/pen/mdwbEve */
 .akvarijum .wrapper {
   inset: 0;
-  background: linear-gradient(180deg, #04fafd, 5%, #119dff, 50%, #030423);
+  background: linear-gradient(180deg, #04fafd, 5%, var(--boja-vode, #119dff), 50%, #030423);
   z-index: 0;
 }
 
