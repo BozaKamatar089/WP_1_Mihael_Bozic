@@ -1,0 +1,191 @@
+/* General page styling */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+ 
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.visionboard-page {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  margin-top: 15px;
+  color: #4b382a;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* Stiliziranje alatne trake */
+.toolbar {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 20px);
+  gap: 10px;
+  margin: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+button {
+    background: #0078d7;
+  color: white;
+  border: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #005fa3;
+}
+
+/* Podrucje pluto ploce */
+#board {
+  position: relative;
+  width: 90%;
+  flex-grow: 1;
+  min-height: 420px;
+  background: url('../slike/pluto.png'); /* tekstura pluta */
+  background-size: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+/* Ljepljive biljeske i natpisi */
+.note, .quote, .pinned-img {
+  position: absolute;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: move;
+  user-select: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease;
+}
+
+/* Paleta boja ljepljivih biljeski */
+.note.color1 { background: #fdfd96; }
+.note.color2 { background: #ffb6b9; }
+.note.color3 { background: #c6f1e7; }
+.note.color4 { background: #f6d6ad; }
+.note.color5 { background: #d4a5a5; }
+.note.color6 { background: #b5ead7; }
+
+/* Podrucje za biljeske koje se moze uredjivati */
+.note[contenteditable="true"] {
+  outline: none;
+  min-width: 100px;
+  min-height: 60px;
+  font-size: 14px;
+}
+
+/* Stil citata */
+.quote {
+  font-family: "Georgia", serif;
+  color: #4b382a;
+  background: #fff5e6;
+  font-style: italic;
+  text-align: center;
+  width: 200px;
+}
+
+/* Slike */
+.pinned-img img {
+  width: 120px;
+  height: auto;
+  border-radius: 8px;
+}
+
+footer {
+  font-size: 13px;
+  color: #5b4636;
+  margin: 10px;
+}
+
+/* X Ikona za brisanje (bez kruga, minimalisticki stil) */
+.delete-btn {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: #b30000;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  z-index: 1000;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.1s ease;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Pokazi X prilikom hovera misa */
+.note:hover .delete-btn,
+.pinned-img:hover .delete-btn,
+.quote:hover .delete-btn {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .delete-btn {
+    opacity: 1;
+  }
+}
+
+/* Suptilna hover animacija */
+.pinned-img .delete-btn:hover {
+  color: #ff0000;
+  transform: scale(1.15);
+  background:transparent !important;
+}
+
+.note .delete-btn:hover {
+  color: #ff0000;
+  transform: scale(1.15);
+  background:transparent !important;
+}
+.quote .delete-btn:hover {
+  color: #ff0000;
+  transform: scale(1.15);
+  background:transparent !important;
+}
+.note a {
+  background:transparent !important;
+  outline: none;
+}
+.quote a {
+  background:transparent !important;
+  outline: none;
+}
+
+.quote:focus {
+  outline: none;
+}
+.quote .delete-btn:focus {
+  outline: none;
+}
+.note .delete-btn:focus {
+  outline: none;
+}
+.pinned-img {
+  box-shadow: 0 0px 0px rgba(0,0,0,0.3);
+}

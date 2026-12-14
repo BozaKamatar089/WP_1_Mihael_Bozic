@@ -1,0 +1,61 @@
+.whiteboard-page {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.whiteboard-page h1 {
+  color: #333;
+  margin-bottom: 10px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.whiteboard-page .toolbar {
+  background: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.whiteboard-page .toolbar label {
+  font-size: 14px; color: #444;
+  margin-right: 5px;
+}
+
+.whiteboard-page button {
+  background: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 1s;
+}
+
+.whiteboard-page button:hover {
+  background: #005fa3;
+}
+
+.whiteboard-page canvas {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  touch-action: none;
+  max-width: min(90vw, 100%);
+  max-height: 70vh;
+  /* Koristite elegantni kursor markera */
+  cursor: url('../slike/marker.png') 0 30, auto;
+}

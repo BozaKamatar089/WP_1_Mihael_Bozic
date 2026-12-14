@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban ploča</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="stylesheet" href="css/hamburger.css">
+    <link rel="stylesheet" href="css/kanban.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img src="slike/logo-ipi.png" alt="Kursevi IPI">
+        </a>
+        <nav aria-label="Glavna navigacija">
+            <div id="menuToggle">
+                <input type="checkbox" id="menuCheckbox" aria-label="Glavni meni" aria-controls="menu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <ul id="menu">
+                    <li><a href="index.html">O nastavi</a></li>
+                    <li><a href="popis.html">Popis kurseva</a></li>
+                    <li><a href="raspored.html">Raspored kurseva</a></li>
+                    <li><a href="StudentFunZone.html">Student Fun Zone</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="kanban-page">
+        <h1>Kanban ploča</h1>
+
+        <div class="buttons">
+            <button id="addTaskBtn">Dodaj zadatak</button>
+            <button id="saveBoardBtn">Snimi</button>
+            <button id="clearBoardBtn">Očisti ploču</button>
+        </div>
+
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <h3>Dodaj zadatak</h3>
+                <input type="text" id="taskInput" placeholder="Vaš zadatak..." />
+                <div class="modal-buttons">
+                    <button id="modalAdd">Dodaj</button>
+                    <button id="modalCancel">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="clearModal" class="modal">
+            <div class="modal-content">
+                <h3>Očisti cijelu ploču?</h3>
+                <p>Ova se radnja ne može poništiti.</p>
+                <div class="modal-buttons">
+                    <button id="clearYes" style="background:#e74c3c;">Očisti</button>
+                    <button id="clearNo">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="column" data-status="todo">
+                <h2>To Do</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <h2>In Progress</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Done</h2>
+                <div class="taskList"></div>
+            </div>
+        </div>
+    </main>
+    <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+
+    <script src="js/kanban.js"></script>
+</body>
+</html>

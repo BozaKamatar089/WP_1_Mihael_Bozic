@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vision Board</title>
+        <link rel="stylesheet" href="css/izgled.css">
+        <link rel="stylesheet" href="css/hamburger.css">
+        <link rel="stylesheet" href="css/visionboard.css">
+        <link rel="icon" href="favicon.ico">
+        <script src="js/visionboard.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <a href="index.html">
+                <img src="slike/logo-ipi.png" alt="Kursevi IPI">
+            </a>
+            <nav aria-label="Glavna navigacija">
+                <div id="menuToggle">
+                    <input type="checkbox" id="menuCheckbox" aria-label="Glavni meni" aria-controls="menu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <ul id="menu">
+                        <li><a href="index.html">O nastavi</a></li>
+                        <li><a href="popis.html">Popis kurseva</a></li>
+                        <li><a href="raspored.html">Raspored kurseva</a></li>
+                        <li><a href="StudentFunZone.html">Student Fun Zone</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <main class="visionboard-page">
+            <h1>Student Fun Zone - Vision Board</h1>
+            <div class="toolbar">
+                <button type="button" id="addNoteBtn">+ Post It</button>
+                <button type="button" id="addImageBtn">+ Slika</button>
+                <button type="button" id="addQuoteBtn">+ Citat</button>
+                <button type="button" id="saveBtn">Snimi</button>
+                <button type="button" id="clearBtn">Očisti ploču</button>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </div>
+            <div id="board" role="region" aria-label="Vizualna ploča"></div>
+            <p class="board-message" role="status" hidden></p>
+        </main>
+        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    </body>
+</html>

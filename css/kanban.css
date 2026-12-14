@@ -1,0 +1,136 @@
+.kanban-page {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    text-align: center;
+}
+
+.kanban-page .buttons {
+    margin-bottom: 20px;
+}
+
+.kanban-page button:hover {
+    background: #217dbb;
+}
+
+.kanban-page button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    cursor: pointer;
+}
+
+.kanban-page .board {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.kanban-page .column {
+    background: #ffffff;
+    width: 30%;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.kanban-page .column h2 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.kanban-page .task {
+    background: #fff7a8;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: grab;
+    user-select: none;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.kanban-page .task:active {
+    cursor: grabbing;
+}
+
+.kanban-page .dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.kanban-page .taskList {
+    min-height: 200px;
+}
+
+/* Modal background */
+.kanban-page .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+/* Modal box */
+.kanban-page .modal-content {
+    background: #ffffff;
+    width: 300px;
+    max-width: calc(100% - 56px);
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.kanban-page .modal-content h3 {
+    margin-top: 0;
+}
+
+.kanban-page .modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+.kanban-page .modal-buttons {
+    margin-top: 20px;
+}
+
+.kanban-page .modal-buttons button {
+    padding: 8px 15px;
+    margin: 0 10px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.kanban-page .modal-buttons button:hover {
+    background: #217dbb;
+}
+
+.kanban-page #clearModal .modal-content p {
+    margin-top: 10px;
+    color: #555;
+}
+
+.kanban-page #clearModal .modal-buttons button:first-child {
+    background: #e74c3c;
+}
+
+.kanban-page #clearModal .modal-buttons button:first-child:hover {
+    background: #c0392b;
+}
